@@ -31,7 +31,12 @@ const CATEGORIES = [
 
 export default function EditStoryModal({ story, onClose, onSave, folders = [], categories = [] }) {
   const activeCategories = categories.length > 0
-    ? categories.map(c => ({ key: c.id, label: c.name, color: '#FFD700', desc: c.name }))
+    ? categories.map(c => ({
+        key: c.id,
+        label: c.name,
+        color: c.id === 'hours' || c.name?.toLowerCase() === 'horarios' ? '#00E096' : '#FFD700',
+        desc: c.name
+      }))
     : CATEGORIES;
 
   const [sourceType, setSourceType] = useState(
@@ -41,7 +46,7 @@ export default function EditStoryModal({ story, onClose, onSave, folders = [], c
     story?.folderId || (folders[0]?.id || '')
   );
   const [title, setTitle] = useState(story?.title || '');
-  const [category, _setCategory] = useState(story?.category || activeCategories[0]?.key || 'promo');
+  const [category, setCategory] = useState(story?.category || activeCategories[0]?.key || 'promo');
   const [selectedDays, setSelectedDays] = useState(story?.days || []);
   const [time, setTime] = useState(story?.time || '19:30');
   const [repeatWeekly, setRepeatWeekly] = useState(story?.repeatWeekly !== false);
@@ -350,6 +355,34 @@ export default function EditStoryModal({ story, onClose, onSave, folders = [], c
               onChange={e => setTitle(e.target.value)}
               className="w-full px-4 py-3 rounded-xl bg-[#121212] border border-white/[0.08] text-white text-sm font-semibold focus:outline-none focus:border-[#FFD700]"
             />
+          </div>
+
+          {/* Categoría */}
+          <div>
+            <label className="block text-xs font-bold text-white mb-1.5">Categoría</label>
+            <div className="flex flex-wrap gap-2">
+              {activeCategories.map(cat => {
+                const isSelected = category === cat.key;
+                return (
+                  <button
+                    key={cat.key}
+                    type="button"
+                    onClick={() => setCategory(cat.key)}
+                    className={`px-3 py-2 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 ${
+                      isSelected
+                        ? 'bg-[#FFD700] text-black border-[#FFD700] shadow-md shadow-[rgba(255,215,0,0.2)]'
+                        : 'bg-[#121212] text-[#AAAAAA] border-white/[0.08] hover:text-white hover:border-white/20'
+                    }`}
+                  >
+                    <span
+                      className="w-2 h-2 rounded-full"
+                      style={{ backgroundColor: isSelected ? '#000000' : cat.color }}
+                    />
+                    <span>{cat.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Días de la semana */}

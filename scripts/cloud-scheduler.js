@@ -147,8 +147,15 @@ async function publishFacebookStory({ facebookPageId, pageAccessToken, mediaUrl,
 }
 
 // Actualizar en Firestore la fecha de última publicación para no duplicar
-async function markStoryPublished(storyDocName, todayStr, recurring) {
+async function markStoryPublished(storyDocName, todayStr, recurring, deleteIfOneOff = false) {
   try {
+    if (recurring === false && deleteIfOneOff) {
+      const deleteUrl = `https://firestore.googleapis.com/v1/${storyDocName}`;
+      await fetch(deleteUrl, { method: 'DELETE' });
+      console.log(`[Firestore] Envío puntual de carpeta/pack publicado y eliminado para evitar duplicados en Historias a Demanda.`);
+      return;
+    }
+
     let updateMask = 'updateMask.fieldPaths=lastAutoPublishDate';
     const fields = {
       lastAutoPublishDate: { stringValue: todayStr }
@@ -501,9 +508,10 @@ async function runScheduler() {
       // Verificar si al menos una publicación tuvo éxito
       const hasAnySuccess = details.some(d => d.message && d.message.includes('OK'));
       if (hasAnySuccess) {
-        // Marcar historia como publicada hoy (y desactivarla si no es recurrente)
+        // Marcar historia como publicada hoy (y eliminarla si era envío puntual de carpeta/pack, o desactivarla si era suelta)
         const isRecurring = story.repeatWeekly !== false && story.recurring !== false;
-        await markStoryPublished(story._docName, todayStr, isRecurring);
+        const isFromFolderOrPack = Boolean(story.folderId) || story.sourceType === 'pack';
+        await markStoryPublished(story._docName, todayStr, isRecurring, isFromFolderOrPack);
         await savePublicationLog({ storyTitle: publishedTitle, success: true, details });
         publishedCount++;
       } else {

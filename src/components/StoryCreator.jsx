@@ -46,7 +46,12 @@ export default function StoryCreator({
   const isEditing = Boolean(storyToEdit);
 
   const activeCategories = categories.length > 0
-    ? categories.map(c => ({ key: c.id, label: c.name, color: '#FFD700', desc: `Categoría ${c.name}` }))
+    ? categories.map(c => ({
+        key: c.id,
+        label: c.name,
+        color: c.id === 'hours' || c.name?.toLowerCase() === 'horarios' ? '#00E096' : '#FFD700',
+        desc: `Categoría ${c.name}`
+      }))
     : CATEGORIES;
 
   const [sourceType, setSourceType] = useState(

@@ -3,7 +3,7 @@
 ## 📌 Identificación del Proyecto
 * **Nombre:** Programador de Contenido (PizzaStory Studio)
 * **Repositorio:** `git@github.com:fauskere/historias-pizzeria.git`
-* **Versión:** `v1.5.9`
+* **Versión:** `v1.6.0`
 * **Rama Activa:** `main`
 * **Visibilidad Repositorio:** Público (Minutos de GitHub Actions 100% Ilimitados y Gratuitos de por vida).
 * **Hosting en Producción:** `https://programador-de-contenido.web.app`
@@ -28,11 +28,16 @@
 5. **Utilidades Compartidas (`src/utils/folderMedia.js`):** Extracción lógica reutilizable para carpetas y packs.
 6. **Robot de Publicación Ilimitado en GitHub Actions (`scripts/cloud-scheduler.js` & `.github/workflows/auto-publisher.yml`):** Cobertura comercial continua con ejecuciones exitosas, respeto automático de días pausados y sin límites de cuota mensual.
 7. **Registro de Publicaciones (`PublicationLogs.jsx`).**
-8. **Configuración y Verificación (`SettingsPanel.jsx`):** Versión `v1.5.9` visible al pie (Regla 4).
+8. **Configuración y Verificación (`SettingsPanel.jsx`):** Versión `v1.6.0` visible al pie (Regla 4).
 
 ---
 
 ## 📝 Registro de Sesiones y Cambios
+* **2026-12-27 (v1.6.0 - Limpieza de Duplicados A Demanda & Categoría Horarios):**
+  * **Limpieza en Firestore:** Eliminadas las 5 copias viejas repetidas de `Promo Burger [Pack: Promo Cheese]` y la de `Especiales - HISTORIA FUGA RELLENA` que habían quedado acumuladas en "Historias Sueltas A Demanda".
+  * **Fix en Robot (`scripts/cloud-scheduler.js`):** Al publicar envíos puntuales (`repeatWeekly: false`) originados desde una Carpeta o Pack (`folderId` o `sourceType === 'pack'`), el documento temporal se elimina automáticamente tras publicarse en vez de pasar a "Historias Sueltas A Demanda", evitando acumulación futura.
+  * **Categoría Horarios:** Creada la categoría oficial `Horarios` (`categories/hours`) en Firestore y reasignadas las 8 historias correspondientes (`Lunes` a `Domingo` + `Pedidos`).
+  * **Modal de Edición (`EditStoryModal.jsx`):** Agregado el selector de categoría para poder cambiar la categoría de cualquier historia existente.
 * **2026-11-18 (Resolución Definitiva: Renovación de Token en cron-job.org & Verificación Exitosa):**
   * **Causa Raíz Identificada:** El token personal de GitHub (PAT) configurado en el header `Authorization` de `cron-job.org` había expirado el 15 de noviembre, arrojando errores `401 Unauthorized` que llevaron a cron-job.org a deshabilitar el job automáticamente.
   * **Solución Implementada:** Generación de un nuevo token GitHub PAT sin vencimiento y actualización del header `Authorization: Bearer <nuevo_token>` en `cron-job.org`.
