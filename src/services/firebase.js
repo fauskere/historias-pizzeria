@@ -96,15 +96,10 @@ export async function getStories() {
       const firestoreList = [];
       snapshot.forEach(docSnap => firestoreList.push({ id: docSnap.id, ...docSnap.data() }));
 
-      if (firestoreList.length > 0) {
-        // Fusionar preservando tanto historias locales como remotas
-        const map = new Map();
-        localList.forEach(s => map.set(s.id, s));
-        firestoreList.forEach(s => map.set(s.id, { ...(map.get(s.id) || {}), ...s }));
-        const merged = Array.from(map.values());
-        saveLocalStories(merged);
-        return merged;
-      }
+      // Firestore es la fuente de verdad: reemplazar la caché local para que
+      // las historias eliminadas en la nube o desde otro dispositivo no resuciten
+      saveLocalStories(firestoreList);
+      return firestoreList;
     } catch (err) {
       console.warn('Lectura Firestore diferida o en timeout, usando almacenamiento local:', err);
     }

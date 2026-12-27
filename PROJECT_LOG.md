@@ -3,7 +3,7 @@
 ## 📌 Identificación del Proyecto
 * **Nombre:** Programador de Contenido (PizzaStory Studio)
 * **Repositorio:** `git@github.com:fauskere/historias-pizzeria.git`
-* **Versión:** `v1.6.0`
+* **Versión:** `v1.6.1`
 * **Rama Activa:** `main`
 * **Visibilidad Repositorio:** Público (Minutos de GitHub Actions 100% Ilimitados y Gratuitos de por vida).
 * **Hosting en Producción:** `https://programador-de-contenido.web.app`
@@ -28,11 +28,15 @@
 5. **Utilidades Compartidas (`src/utils/folderMedia.js`):** Extracción lógica reutilizable para carpetas y packs.
 6. **Robot de Publicación Ilimitado en GitHub Actions (`scripts/cloud-scheduler.js` & `.github/workflows/auto-publisher.yml`):** Cobertura comercial continua con ejecuciones exitosas, respeto automático de días pausados y sin límites de cuota mensual.
 7. **Registro de Publicaciones (`PublicationLogs.jsx`).**
-8. **Configuración y Verificación (`SettingsPanel.jsx`):** Versión `v1.6.0` visible al pie (Regla 4).
+8. **Configuración y Verificación (`SettingsPanel.jsx`):** Versión `v1.6.1` visible al pie (Regla 4).
 
 ---
 
 ## 📝 Registro de Sesiones y Cambios
+* **2026-12-27 (v1.6.1 - Fix Caché Local de Historias Borradas y Categorías Hamburguesas/Pizzas):**
+  * **Fix en `src/services/firebase.js` (`getStories`):** Firestore ahora actúa como fuente de verdad única (reemplazando `localStorage` en vez de fusionarlo), evitando que historias eliminadas por el robot o desde otro dispositivo vuelvan a aparecer en pantalla.
+  * **Limpieza final:** Eliminada la programación puntual de hoy 20:00 hs ya publicada (`story_1798411921889`).
+  * **Categorías reparadas:** Historia y carpeta `Burgers` vinculadas al ID real de `Hamburguesas` (`cat_1792279463597`) y carpeta `Pizzas` vinculada a `cat_1792279458638`.
 * **2026-12-27 (v1.6.0 - Limpieza de Duplicados A Demanda & Categoría Horarios):**
   * **Limpieza en Firestore:** Eliminadas las 5 copias viejas repetidas de `Promo Burger [Pack: Promo Cheese]` y la de `Especiales - HISTORIA FUGA RELLENA` que habían quedado acumuladas en "Historias Sueltas A Demanda".
   * **Fix en Robot (`scripts/cloud-scheduler.js`):** Al publicar envíos puntuales (`repeatWeekly: false`) originados desde una Carpeta o Pack (`folderId` o `sourceType === 'pack'`), el documento temporal se elimina automáticamente tras publicarse en vez de pasar a "Historias Sueltas A Demanda", evitando acumulación futura.
